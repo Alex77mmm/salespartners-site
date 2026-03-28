@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Partners — B2B-продажи под ключ</title>
+  <meta name="description" content="B2B-продажи под ключ с оплатой только за реальные сделки. Для компаний от 50 млн/год выручки."/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #181818;
+      --accent: #e8ff3c;
+      --accent2: #ff5c1a;
+      --text: #f0ede8;
+      --muted: #888;
+      --border: rgba(255,255,255,0.08);
+      --card: rgba(255,255,255,0.04);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-phone {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: color .2s;
+    }
+    .nav-phone:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(232,255,60,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute;
+      bottom: -300px; left: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,92,26,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,255,60,0.1);
+      border: 1px solid rgba(232,255,60,0.3);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 100px;
+      margin-bottom: 36px;
+      width: fit-content;
+      animation: fadeUp .6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 9vw, 120px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      max-width: 900px;
+      animation: fadeUp .6s .1s ease both;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero h1 em { font-style: normal; color: var(--accent2); }
+    .hero-sub {
+      margin-top: 32px;
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(240,237,232,0.65);
+      max-width: 560px;
+      line-height: 1.7;
+      animation: fadeUp .6s .2s ease both;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 700; }
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp .6s .3s ease both;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #0a0a0a;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 18px 36px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,255,60,0.3); }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 17px 36px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color .2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--text); }
+
+    .hero-stats {
+      display: flex;
+      gap: 60px;
+      margin-top: 80px;
+      flex-wrap: wrap;
+      animation: fadeUp .6s .4s ease both;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+    /* SECTIONS */
+    section { padding: 100px 40px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 6vw, 72px);
+      letter-spacing: 1px;
+      line-height: 1;
+      max-width: 800px;
+    }
+    .section-title span { color: var(--accent); }
+
+    /* BENEFITS */
+    .benefits { background: var(--bg2); }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+      margin-top: 60px;
+    }
+    .benefit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 40px 36px;
+      transition: background .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .benefit-card:hover::before { transform: scaleX(1); }
+    .benefit-card:hover { background: rgba(255,255,255,0.07); }
+    .benefit-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+    .benefit-title { font-weight: 800; font-size: 20px; margin-bottom: 12px; line-height: 1.3; }
+    .benefit-desc { color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+    /* PROBLEM */
+    .problem { background: var(--bg3); }
+    .problem-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 60px;
+    }
+    .problem-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .problem-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 24px;
+      background: rgba(255,92,26,0.06);
+      border: 1px solid rgba(255,92,26,0.15);
+      border-radius: 4px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .problem-list li::before { content: '✕'; color: var(--accent2); font-weight: 800; font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+    .pain-box {
+      background: rgba(255,92,26,0.05);
+      border: 1px solid rgba(255,92,26,0.2);
+      border-radius: 4px;
+      padding: 36px;
+    }
+    .pain-box h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      color: var(--accent2);
+    }
+    .pain-items { display: flex; flex-direction: column; gap: 14px; }
+    .pain-item { display: flex; gap: 12px; font-size: 15px; font-weight: 500; }
+    .pain-item::before { content: '⚠'; font-size: 16px; flex-shrink: 0; }
+
+    /* TRACK RECORD */
+    .track { background: var(--bg); position: relative; overflow: hidden; }
+    .track-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(232,255,60,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .track-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 60px;
+    }
+    .big-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 12vw, 160px);
+      color: var(--accent);
+      line-height: 0.9;
+      letter-spacing: -2px;
+    }
+    .big-number-sub { font-size: 18px; font-weight: 700; color: var(--muted); margin-top: 12px; }
+    .track-points { display: flex; flex-direction: column; gap: 20px; }
+    .track-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .track-point:last-child { border-bottom: none; }
+    .track-point-icon {
+      width: 40px; height: 40px;
+      background: rgba(232,255,60,0.1);
+      border: 1px solid rgba(232,255,60,0.2);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .track-point-text { font-size: 15px; font-weight: 500; line-height: 1.6; color: rgba(240,237,232,0.8); }
+
+    /* CTA FORM */
+    .cta-section { background: var(--bg2); border-top: 1px solid var(--border); }
+    .cta-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .cta-steps { display: flex; flex-direction: column; gap: 24px; margin-top: 36px; }
+    .cta-step { display: flex; align-items: flex-start; gap: 20px; }
+    .step-num {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      color: #0a0a0a;
+      font-weight: 800;
+      font-size: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 15px; font-weight: 500; color: rgba(240,237,232,0.8); line-height: 1.6; }
+    .step-text strong { color: var(--text); font-weight: 700; }
+    .form-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 48px 40px;
+    }
+    .form-box h3 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1px; margin-bottom: 8px; }
+    .form-box p { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 20px;
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input::placeholder { color: var(--muted); }
+    .form-group input:focus { border-color: rgba(232,255,60,0.5); }
+    .form-submit { width: 100%; margin-top: 8px; font-size: 16px; padding: 20px; }
+    .form-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 60px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; color: var(--accent); }
+    .footer-contacts { display: flex; flex-direction: column; gap: 6px; }
+    .footer-contacts a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .footer-contacts a:hover { color: var(--text); }
+    .footer-copy { color: var(--muted); font-size: 13px; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .hero { padding: 120px 20px 60px; }
+      .hero-stats { gap: 32px; }
+      section { padding: 70px 20px; }
+      .problem-inner, .track-inner, .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+      .form-box { padding: 32px 24px; }
+      footer { padding: 40px 20px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">SALES PARTNERS</a>
+  <a href="tel:+79223892705" class="nav-phone">+7 922 389-27-05</a>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-tag">⚡ B2B-продажи под ключ</div>
+  <h1>Оплата только<br/>за <span>реальные</span><br/>сделки <em>⚡</em></h1>
+  <p class="hero-sub">
+    Мы берём на себя привлечение и доведение клиентов до сделки.<br/>
+    <strong>Без абонентской платы и без оплаты за «процессы».</strong><br/>
+    Для компаний от 50 млн/год выручки.
+  </p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Обсудить проект</a>
+    <a href="https://t.me/salespartnerspro" target="_blank" class="btn-outline">Рассчитать потенциал →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">500М+</div>
+      <div class="stat-label">рублей продаж за 3 года</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0₽</div>
+      <div class="stat-label">авансов и ежемесячных платежей</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">15 мин</div>
+      <div class="stat-label">звонок, который всё расставит по местам</div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="section-label">Ключевые выгоды</div>
+  <h2 class="section-title">Система продаж<br/>для B2B проектов</h2>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <span class="benefit-icon">💰</span>
+      <div class="benefit-title">Оплата только с фактических сделок</div>
+      <p class="benefit-desc">Приводим сделки — получаем оплату. Работаем по агентскому договору и зарабатываем только тогда, когда зарабатываете вы.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <span class="benefit-icon">🚫</span>
+      <div class="benefit-title">Ноль авансов. Ноль ежемесячных платежей.</div>
+      <p class="benefit-desc">Только прибыль и ваш результат. Никаких фиксированных расходов на команду продаж до получения реальных сделок.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <span class="benefit-icon">🎯</span>
+      <div class="benefit-title">Идеально для B2B ниш</div>
+      <p class="benefit-desc">Без найма и расширения штата. Работаем в твёрдых B2B-нишах, где важен прямой выход на лиц, принимающих решения.</p>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="section-label">Проблема</div>
+  <h2 class="section-title">Почему большинство<br/>отделов продаж —<br/><span>скрытые убытки</span> 🏴‍☠️</h2>
+  <div class="problem-inner">
+    <div>
+      <p style="color:var(--muted); font-size:16px; margin-bottom:32px; line-height:1.8;">
+        <strong style="color:var(--text)">В реальности B2B-продажи чаще всего выглядят так:</strong><br/>
+        Бизнес содержит систему, которая не гарантирует выручку, плохо прогнозируется и постоянно требует денег.
+      </p>
+      <ul class="problem-list reveal">
+        <li>Менеджерам платят зарплату каждый месяц — независимо от результата</li>
+        <li>Новые сотрудники выходят в плюс через 4–6 месяцев, а иногда и не выходят вовсе</li>
+        <li>Любая ошибка отдела продаж — это прямые финансовые потери</li>
+      </ul>
+    </div>
+    <div class="pain-box reveal">
+      <h3>Ключевые боли ОП</h3>
+      <div class="pain-items">
+        <div class="pain-item"><span>Высокая стоимость одной ошибки</span></div>
+        <div class="pain-item"><span>Постоянные фиксированные расходы</span></div>
+        <div class="pain-item"><span>Отсутствие прозрачного результата</span></div>
+        <div class="pain-item"><span>Нет гарантий выручки</span></div>
+        <div class="pain-item"><span>Сложно прогнозировать</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="track">
+  <div class="track-glow"></div>
+  <div class="section-label">Наш результат</div>
+  <div class="track-inner">
+    <div>
+      <div class="big-number reveal">500М</div>
+      <div class="big-number-sub reveal">рублей продано за последние 3 года 🔥</div>
+    </div>
+    <div class="track-points reveal">
+      <div class="track-point">
+        <div class="track-point-icon">🎯</div>
+        <div class="track-point-text">Прямой выход на лиц, принимающих решения — без лишних звеньев</div>
+      </div>
+      <div class="track-point">
+        <div class="track-point-icon">✅</div>
+        <div class="track-point-text">Качество клиентов, а не только количество. Доведение до оплаты, а не до «интереса»</div>
+      </div>
+      <div class="track-point">
+        <div class="track-point-icon">🔍</div>
+        <div class="track-point-text">Перед стартом каждый проект проходит отбор: анкета, интервью, оценка ниши и экономики</div>
+      </div>
+      <div class="track-point">
+        <div class="track-point-icon">🤝</div>
+        <div class="track-point-text">Если не видим возможности заработать вместе — честно об этом говорим и не берём проект</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <div>
+      <div class="section-label">Поговорим как партнёры? ☕️</div>
+      <h2 class="section-title">Короткий звонок<br/>на <span>15 минут</span></h2>
+      <div class="cta-steps">
+        <div class="cta-step reveal">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Подходит ли это вам?</strong><br/>Примерим решение на ваш бизнес</div>
+        </div>
+        <div class="cta-step reveal">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Ответим на всё, что осталось «за кадром»</strong><br/>Без воды и шаблонных ответов</div>
+        </div>
+        <div class="cta-step reveal">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Честно расскажем, как мы работаем</strong><br/>и чем можем быть полезны вашему бизнесу</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-box reveal">
+      <h3>Обсудить проект</h3>
+      <p>Оставьте контакты — перезвоним в течение рабочего дня</p>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <input type="tel" placeholder="Телефон" required/>
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="Telegram (необязательно)"/>
+        </div>
+        <button type="submit" class="btn-primary form-submit">Обсудить проект →</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">SALES PARTNERS</div>
+  <div class="footer-contacts">
+    <a href="mailto:salespartnerspro@yandex.ru">salespartnerspro@yandex.ru</a>
+    <a href="tel:+79223892705">+7 922 389-27-05</a>
+  </div>
+  <div class="footer-copy">© All Rights Reserved. SALES PARTNERS Inc.</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✅ Заявка отправлена!';
+    btn.style.background = '#2ecc71';
+    setTimeout(() => { btn.textContent = 'Обсудить проект →'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+</script>
+</body>
+</html>
